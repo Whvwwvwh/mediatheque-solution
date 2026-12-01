@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Visite 3D · Médiathèque Elsa Triolet et Louis Aragon · Fontenay-sous-Bois</title>
+  <meta name="description" content="Explorez en 3D les étages de la médiathèque de Fontenay-sous-Bois : ouvrez une étagère, trouvez un livre, sa disponibilité, son résumé et les avis des lecteurs.">
+  <meta name="theme-color" content="#F1EDE3">
+  <meta property="og:title" content="Visite 3D de la médiathèque de Fontenay-sous-Bois">
+  <meta property="og:image" content="assets/img/batiment.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#liste">Aller à la liste des livres</a>
+  <div class="app">
+    <!-- Barre latérale -->
+    <nav class="side" aria-label="Navigation principale">
+      <a class="logo" href="#" id="logo" aria-label="Médiathèque Elsa Triolet et Louis Aragon : vue du bâtiment">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30V12l12-6 12 6v18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 30V17m7 13V14m7 16V17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </a>
+      <ul>
+        <li><button type="button" data-nav="building" aria-label="Le bâtiment" aria-current="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg><span class="tt">Le bâtiment</span></button></li>
+        <li><button type="button" data-nav="liste" aria-label="Tous les rayons"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11M9 4v10"/></svg><span class="tt">Tous les rayons</span></button></li>
+        <li><button type="button" data-nav="favs" aria-label="Ma liste de lecture"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span class="tt">Ma liste</span><span class="badge" id="fav-count" hidden>0</span></button></li>
+        <li><button type="button" data-nav="infos" aria-label="Horaires et accès"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span class="tt">Horaires</span></button></li>
+      </ul>
+      <a class="side-ux" href="bonnes-pratiques.html" aria-label="Les choix UX du projet"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h16"/></svg><span class="tt">Les choix UX</span></a>
+    </nav>
+
+    <!-- Barre du haut -->
+    <header class="top">
+      <div class="search" role="search">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <label class="visually-hidden" for="q">Rechercher un livre, un auteur ou un rayon</label>
+        <input id="q" type="search" placeholder="Rechercher un titre, un auteur, un rayon…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+        <ul id="results" class="results" role="listbox" hidden></ul>
+      </div>
+      <div class="who"><span class="who-mark" aria-hidden="true">M</span><span><b>Médiathèque</b><small>Elsa Triolet &amp; Louis Aragon</small></span></div>
+    </header>
+
+    <!-- Scène 3D -->
+    <main class="stage" id="stage" aria-label="Visite 3D de la médiathèque">
+      <nav class="crumbs" id="crumbs" aria-label="Fil d'Ariane"></nav>
+      <div id="three" class="three" aria-hidden="true"></div>
+      <div class="labels" id="labels"></div>
+      <div class="hint" id="hint">Cliquez sur un étage, puis sur une étagère</div>
+      <div class="tip" id="tip" role="tooltip" hidden></div>
+
+    </main>
+
+    <!-- Panneau contextuel -->
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+
+  <!-- Fiche livre -->
+  <section class="book" id="book" aria-labelledby="b-title" hidden tabindex="-1"></section>
+
+  <!-- Vue liste accessible -->
+  <section class="sheet" id="liste" aria-labelledby="liste-t" hidden tabindex="-1">
+    <div class="sheet-in">
+      <header class="sheet-h"><h2 id="liste-t">Tous les rayons</h2><button type="button" class="x" data-close="liste" aria-label="Fermer">×</button></header>
+      <label class="check"><input type="checkbox" id="only-dispo"> Seulement les livres disponibles</label>
+      <div id="liste-body"></div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="nojs">Cette visite nécessite JavaScript. Le catalogue est disponible sur <a href="https://mediatheque.fontenay.fr/fr/">mediatheque.fontenay.fr</a>.</p></noscript>
+
+  <script src="assets/js/vendor/three.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
